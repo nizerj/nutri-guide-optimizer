@@ -1,0 +1,10 @@
+[project]
+name = "nutri-guide"
+version = "0.1.0"
+description = "Nutrition catalog, pantry expiry tracker, recipe unit converter, and greedy meal-plan v0 optimizer."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

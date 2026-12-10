@@ -1,0 +1,103 @@
+{
+  "recipes": [
+    {
+      "id": "rec-oat-berry-bowl",
+      "name": "Warm Oat & Berry Protein Bowl",
+      "meal_slot": "breakfast",
+      "servings": 1,
+      "ingredients": [
+        "0.75 cup rolled_oats",
+        "1 cup milk",
+        "120 g greek_yogurt",
+        "0.5 cup blueberries",
+        "15 g almonds"
+      ]
+    },
+    {
+      "id": "rec-spinach-egg-toast",
+      "name": "Spinach Scramble & Whole-Wheat Toast",
+      "meal_slot": "breakfast",
+      "servings": 1,
+      "ingredients": [
+        "150 g eggs",
+        "80 g spinach",
+        "90 g whole_wheat_bread",
+        "1 tbsp olive_oil",
+        "80 g bell_pepper"
+      ]
+    },
+    {
+      "id": "rec-chicken-quinoa-bowl",
+      "name": "Grilled Chicken & Quinoa Greens Bowl",
+      "meal_slot": "lunch",
+      "servings": 2,
+      "ingredients": [
+        "320 g chicken_breast",
+        "1 cup quinoa",
+        "200 g broccoli",
+        "120 g bell_pepper",
+        "2 tbsp olive_oil"
+      ]
+    },
+    {
+      "id": "rec-lentil-spinach-stew",
+      "name": "Red Lentil & Spinach Power Stew",
+      "meal_slot": "lunch",
+      "servings": 2,
+      "ingredients": [
+        "180 g red_lentils",
+        "150 g spinach",
+        "200 g sweet_potato",
+        "150 g bell_pepper",
+        "1.5 tbsp olive_oil"
+      ]
+    },
+    {
+      "id": "rec-salmon-sweet-potato",
+      "name": "Roasted Salmon, Broccoli & Sweet Potato",
+      "meal_slot": "dinner",
+      "servings": 2,
+      "ingredients": [
+        "300 g salmon_fillet",
+        "350 g sweet_potato",
+        "260 g broccoli",
+        "1.5 tbsp olive_oil"
+      ]
+    },
+    {
+      "id": "rec-tofu-black-bean-rice",
+      "name": "Tofu, Black Bean & Brown Rice Skillet",
+      "meal_slot": "dinner",
+      "servings": 2,
+      "ingredients": [
+        "300 g firm_tofu",
+        "260 g black_beans",
+        "140 g brown_rice",
+        "160 g bell_pepper",
+        "1 tbsp olive_oil"
+      ]
+    },
+    {
+      "id": "rec-yogurt-banana-almonds",
+      "name": "Greek Yogurt, Banana & Almond Crunch",
+      "meal_slot": "snack",
+      "servings": 1,
+      "ingredients": [
+        "160 g greek_yogurt",
+        "110 g banana",
+        "20 g almonds"
+      ]
+    },
+    {
+      "id": "rec-bread-egg-pepper",
+      "name": "Bell Pepper & Egg Protein Snack",
+      "meal_slot": "snack",
+      "servings": 1,
+      "ingredients": [
+        "100 g eggs",
+        "100 g bell_pepper",
+        "45 g whole_wheat_bread"
+      ]
+    }
+  ]
+}

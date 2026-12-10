@@ -1,0 +1,14 @@
+{
+  "reference_date": "2026-12-10",
+  "items": [
+    { "food_id": "spinach", "grams": 280, "expires_on": "2026-12-12" },
+    { "food_id": "greek_yogurt", "grams": 450, "expires_on": "2026-12-13" },
+    { "food_id": "bell_pepper", "grams": 320, "expires_on": "2026-12-14" },
+    { "food_id": "chicken_breast", "grams": 500, "expires_on": "2026-12-14" },
+    { "food_id": "broccoli", "grams": 400, "expires_on": "2026-12-15" },
+    { "food_id": "eggs", "grams": 360, "expires_on": "2026-12-19" },
+    { "food_id": "rolled_oats", "grams": 900, "expires_on": "2027-03-01" },
+    { "food_id": "red_lentils", "grams": 700, "expires_on": "2027-06-01" },
+    { "food_id": "olive_oil", "grams": 400, "expires_on": "2027-08-01" }
+  ]
+}
