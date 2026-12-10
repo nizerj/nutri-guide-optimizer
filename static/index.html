@@ -8,40 +8,246 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <h1>Nutri Guide</h1>
-      <span id="metaSubtitle" class="subtitle">Loading...</span>
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="8" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="1.5" />
+        <path d="M8 17c0 4.4 3.6 8 8 8s8-3.6 8-8H8z" fill="#10b981" />
+        <path d="M16 7c3.5 0 6 2.5 6 6-3.5 0-6-2.5-6-6z" fill="#f59e0b" />
+        <path d="M16 9c-3 0-5 2-5 5 3 0 5-2 5-5z" fill="#38bdf8" />
+      </svg>
+      <div>
+        <h1>Nutri Guide</h1>
+        <p id="metaSubtitle" class="subtitle">Loading nutrition catalog &amp; pantry...</p>
+      </div>
     </div>
-    <div class="controls">
-      <label>
-        Plan Days:
-        <select id="daysSelect">
-          <option value="3">3 Days</option>
-          <option value="5" selected>5 Days</option>
-          <option value="7">7 Days</option>
+
+    <div class="topbar-controls">
+      <label class="inline-field" for="dietSelect">
+        <span>Diet Filter</span>
+        <select id="dietSelect">
+          <option value="">All Diets</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="vegan">Vegan</option>
+          <option value="dairy_free">Dairy-Free</option>
+          <option value="gluten_free">Gluten-Free</option>
+          <option value="nut_free">Nut-Free</option>
+          <option value="soy_free">Soy-Free</option>
         </select>
       </label>
-      <button id="refreshBtn">Regenerate Plan</button>
+      <span id="statusBadge" class="status-pill" aria-live="polite">Ready</span>
+      <button id="resetPantryBtn" class="btn btn-ghost" type="button">Reset Pantry</button>
+      <button id="refreshBtn" class="btn btn-primary" type="button">Re-Optimize</button>
     </div>
   </header>
 
-  <main class="grid">
-    <section class="card">
-      <h2>Pantry Inventory (Sorted by Expiry)</h2>
-      <div id="pantryWrap"></div>
+  <main class="dashboard">
+    <!-- 1. Top Summary Strip: Macro Donut + Daily Progress + Live Sliders -->
+    <section class="summary-strip" aria-label="Daily nutrition summary and optimizer controls">
+      <article class="card macro-card">
+        <div class="card-head">
+          <h2>Calorie Macro Split</h2>
+          <span class="muted">Daily Average</span>
+        </div>
+        <div class="donut-layout">
+          <div class="donut-wrap">
+            <svg id="macroDonutSvg" class="donut-svg" viewBox="0 0 180 180" role="img" aria-label="Calorie macro-split donut chart">
+              <circle class="donut-track" cx="90" cy="90" r="66" />
+              <g transform="rotate(-90 90 90)">
+                <circle id="arcProtein" class="donut-seg seg-protein" cx="90" cy="90" r="66" stroke-dasharray="0 414.69" stroke-dashoffset="0" />
+                <circle id="arcCarbs" class="donut-seg seg-carbs" cx="90" cy="90" r="66" stroke-dasharray="0 414.69" stroke-dashoffset="0" />
+                <circle id="arcFat" class="donut-seg seg-fat" cx="90" cy="90" r="66" stroke-dasharray="0 414.69" stroke-dashoffset="0" />
+              </g>
+              <text id="donutKcalValue" class="donut-center-val" x="90" y="86" text-anchor="middle">0</text>
+              <text class="donut-center-sub" x="90" y="106" text-anchor="middle">kcal / day</text>
+            </svg>
+          </div>
+          <div id="macroLegend" class="macro-legend"></div>
+        </div>
+      </article>
+
+      <article class="card targets-card">
+        <div class="card-head">
+          <h2>Daily Targets &amp; Budget</h2>
+          <span id="optimizerBadge" class="badge badge-neutral">Hill-Climbing Optimizer</span>
+        </div>
+        <div id="progressBarsWrap" class="progress-list"></div>
+        <div id="microSummaryWrap" class="kpi-strip"></div>
+      </article>
+
+      <article class="card sliders-card">
+        <div class="card-head">
+          <h2>Target Sliders</h2>
+          <div class="preset-group" role="group" aria-label="Target presets">
+            <button type="button" class="preset-btn" data-preset="balanced">Balanced</button>
+            <button type="button" class="preset-btn" data-preset="high_protein">High Protein</button>
+            <button type="button" class="preset-btn" data-preset="budget">Budget Saver</button>
+          </div>
+        </div>
+
+        <div class="sliders-list">
+          <label class="slider-row" for="kcalSlider">
+            <div class="slider-label">
+              <span>Daily Calories</span>
+              <strong id="kcalSliderVal" class="tabular">1800–2300 kcal</strong>
+            </div>
+            <input id="kcalSlider" type="range" min="1400" max="2800" step="50" value="2050" />
+          </label>
+
+          <label class="slider-row" for="proteinSlider">
+            <div class="slider-label">
+              <span>Min Protein</span>
+              <strong id="proteinSliderVal" class="tabular">&ge; 90 g</strong>
+            </div>
+            <input id="proteinSlider" type="range" min="50" max="160" step="5" value="90" />
+          </label>
+
+          <label class="slider-row" for="budgetSlider">
+            <div class="slider-label">
+              <span>Max Daily Budget</span>
+              <strong id="budgetSliderVal" class="tabular">&le; $14.00 / day</strong>
+            </div>
+            <input id="budgetSlider" type="range" min="6" max="25" step="0.5" value="14" />
+          </label>
+
+          <label class="slider-row" for="daysSlider">
+            <div class="slider-label">
+              <span>Plan Horizon</span>
+              <strong id="daysSliderVal" class="tabular">7 days</strong>
+            </div>
+            <input id="daysSlider" type="range" min="1" max="14" step="1" value="7" />
+          </label>
+        </div>
+      </article>
     </section>
 
-    <section class="card">
-      <h2>Grocery List (Deficits Over Pantry)</h2>
-      <div id="groceryCost" class="muted"></div>
-      <div id="groceryWrap"></div>
+    <!-- 2. Weekly Nutrition Chart (SVG Daily Kcal & Protein vs Target Lines) -->
+    <section class="card nutrition-chart-section" aria-label="Weekly nutrition bar charts">
+      <div class="card-head">
+        <div>
+          <h2>Weekly Nutrition vs. Targets</h2>
+          <span class="muted">Daily calories and protein across the active plan against target bounds</span>
+        </div>
+        <div class="chart-legend" aria-hidden="true">
+          <span class="chart-legend-item"><span class="legend-swatch swatch-kcal"></span>Calories (kcal)</span>
+          <span class="chart-legend-item"><span class="legend-swatch swatch-protein"></span>Protein (g)</span>
+          <span class="chart-legend-item"><span class="legend-line"></span>Target Line</span>
+        </div>
+      </div>
+      <div class="nutrition-charts-grid">
+        <div class="chart-panel">
+          <div class="chart-panel-head">
+            <h3>Daily Calories</h3>
+            <span id="kcalTargetNote" class="muted tabular"></span>
+          </div>
+          <div id="kcalChartWrap" class="chart-svg-wrap"></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-panel-head">
+            <h3>Daily Protein</h3>
+            <span id="proteinTargetNote" class="muted tabular"></span>
+          </div>
+          <div id="proteinChartWrap" class="chart-svg-wrap"></div>
+        </div>
+      </div>
     </section>
 
-    <section class="card wide">
-      <h2>Generated Meal Plan (Greedy v0)</h2>
+    <!-- 3. Multi-Day Meal Calendar -->
+    <section class="card calendar-section" aria-label="Meal plan calendar">
+      <div class="card-head">
+        <div>
+          <h2 id="calendarHeading">7-Day Meal Calendar</h2>
+          <span class="muted">Click any meal for density-converted ingredient weights, macros &amp; substitutions</span>
+        </div>
+        <div id="calendarSummaryPill" class="muted tabular"></div>
+      </div>
       <div id="planDaysWrap" class="days-grid"></div>
     </section>
+
+    <!-- 4. Recipe Explorer (Search & Filters) -->
+    <section class="card recipe-explorer-section" aria-label="Recipe search and filters">
+      <div class="card-head">
+        <div>
+          <h2>Recipe Explorer</h2>
+          <span class="muted">Search recipes or filter by vegetarian, under 15 min, and expiring pantry items</span>
+        </div>
+        <span id="recipeCountBadge" class="badge badge-neutral tabular">0 recipes</span>
+      </div>
+      <div class="recipe-controls">
+        <input id="recipeSearchInput" class="search-input" type="search" placeholder="Search recipes by name, ingredient, or meal slot..." aria-label="Search recipes" />
+        <div class="recipe-filter-group" role="group" aria-label="Recipe filters">
+          <button type="button" class="recipe-filter-btn" data-filter="vegetarian" aria-pressed="false">Vegetarian</button>
+          <button type="button" class="recipe-filter-btn" data-filter="quick" aria-pressed="false">Under 15 min</button>
+          <button type="button" class="recipe-filter-btn" data-filter="expiring" aria-pressed="false">Uses Expiring Items</button>
+          <button type="button" id="clearRecipeFiltersBtn" class="btn btn-ghost btn-sm hidden">Clear</button>
+        </div>
+      </div>
+      <div id="recipeExplorerWrap" class="recipe-grid"></div>
+    </section>
+
+    <!-- 5. Pantry Inventory & Aisle-Grouped Grocery List -->
+    <section class="workspace-grid" aria-label="Pantry inventory and grocery list">
+      <article class="card pantry-card">
+        <div class="card-head">
+          <div>
+            <h2>Pantry Inventory</h2>
+            <span class="muted">Sorted by expiry urgency • Edits re-optimize plan live</span>
+          </div>
+          <div id="pantrySummaryBadges" class="badge-row"></div>
+        </div>
+
+        <form id="addPantryForm" class="add-pantry-form">
+          <label class="sr-only" for="addFoodSelect">Food item</label>
+          <select id="addFoodSelect" required aria-label="Food item"></select>
+          <label class="sr-only" for="addGramsInput">Quantity in grams</label>
+          <input id="addGramsInput" type="number" min="1" step="10" value="250" placeholder="Grams" required aria-label="Quantity in grams" />
+          <label class="sr-only" for="addExpiryInput">Expiration date</label>
+          <input id="addExpiryInput" type="date" required aria-label="Expiration date" />
+          <button type="submit" class="btn btn-primary">+ Add Item</button>
+        </form>
+
+        <div class="table-toolbar">
+          <input id="pantrySearch" class="search-input" type="search" placeholder="Filter pantry by name, aisle, or urgency..." aria-label="Filter pantry items" />
+        </div>
+
+        <div id="pantryWrap" class="table-scroll"></div>
+      </article>
+
+      <article class="card grocery-card">
+        <div class="print-only-header">
+          <h1>Nutri Guide — Grocery Checklist</h1>
+          <p id="printMetaLine"></p>
+        </div>
+        <div class="card-head">
+          <div>
+            <h2>Aisle-Grouped Grocery List</h2>
+            <span class="muted">Net deficits after subtracting valid pantry stock</span>
+          </div>
+          <div class="grocery-head-actions">
+            <div id="groceryCostBadge" class="cost-pill tabular">$0.00</div>
+            <button id="clearCheckedBtn" class="btn btn-ghost btn-sm no-print" type="button" title="Uncheck all grocery items">Clear</button>
+            <button id="printGroceryBtn" class="btn btn-ghost btn-sm no-print" type="button">Print</button>
+          </div>
+        </div>
+        <div id="grocerySummary" class="grocery-summary"></div>
+        <div id="groceryWrap" class="aisle-list"></div>
+        <div id="coveredWrap" class="covered-wrap"></div>
+      </article>
+    </section>
   </main>
+
+  <!-- Recipe Detail Modal -->
+  <div id="recipeModalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div id="recipeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="modalSlotBadge" class="slot-badge">MEAL</span>
+          <h2 id="modalTitle">Recipe Details</h2>
+        </div>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close recipe modal">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
 
   <script type="module" src="/app.js"></script>
 </body>

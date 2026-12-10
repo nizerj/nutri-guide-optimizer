@@ -29,6 +29,8 @@ class Recipe:
     servings: int
     ingredients: tuple[RecipeIngredient, ...]
     nutrients_per_serving: dict[str, float]
+    prep_minutes: int = 15
+    tags: tuple[str, ...] = ()
 
     def ingredient_grams_per_serving(self) -> dict[str, float]:
         totals: dict[str, float] = {}
@@ -71,6 +73,8 @@ def parse_recipe(raw: dict, catalog: FoodCatalog) -> Recipe:
             totals[key] += val
 
     per_serving = {key: round(val / servings, 4) for key, val in totals.items()}
+    prep_minutes = int(raw.get("prep_minutes", 15))
+    tags = tuple(str(tag).strip().lower() for tag in raw.get("tags", []) if str(tag).strip())
     return Recipe(
         id=str(raw["id"]),
         name=str(raw["name"]),
@@ -78,6 +82,8 @@ def parse_recipe(raw: dict, catalog: FoodCatalog) -> Recipe:
         servings=servings,
         ingredients=parsed_ingredients,
         nutrients_per_serving=per_serving,
+        prep_minutes=prep_minutes,
+        tags=tags,
     )
 
 

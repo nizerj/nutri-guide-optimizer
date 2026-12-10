@@ -11,6 +11,12 @@
         "120 g greek_yogurt",
         "0.5 cup blueberries",
         "15 g almonds"
+      ],
+      "prep_minutes": 8,
+      "tags": [
+        "vegetarian",
+        "quick",
+        "high-fiber"
       ]
     },
     {
@@ -24,6 +30,12 @@
         "90 g whole_wheat_bread",
         "1 tbsp olive_oil",
         "80 g bell_pepper"
+      ],
+      "prep_minutes": 12,
+      "tags": [
+        "vegetarian",
+        "quick",
+        "high-protein"
       ]
     },
     {
@@ -37,6 +49,10 @@
         "200 g broccoli",
         "120 g bell_pepper",
         "2 tbsp olive_oil"
+      ],
+      "prep_minutes": 25,
+      "tags": [
+        "high-protein"
       ]
     },
     {
@@ -50,6 +66,12 @@
         "200 g sweet_potato",
         "150 g bell_pepper",
         "1.5 tbsp olive_oil"
+      ],
+      "prep_minutes": 28,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "high-fiber"
       ]
     },
     {
@@ -62,6 +84,11 @@
         "350 g sweet_potato",
         "260 g broccoli",
         "1.5 tbsp olive_oil"
+      ],
+      "prep_minutes": 30,
+      "tags": [
+        "high-protein",
+        "omega-3"
       ]
     },
     {
@@ -75,6 +102,12 @@
         "140 g brown_rice",
         "160 g bell_pepper",
         "1 tbsp olive_oil"
+      ],
+      "prep_minutes": 22,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "high-fiber"
       ]
     },
     {
@@ -86,6 +119,11 @@
         "160 g greek_yogurt",
         "110 g banana",
         "20 g almonds"
+      ],
+      "prep_minutes": 5,
+      "tags": [
+        "vegetarian",
+        "quick"
       ]
     },
     {
@@ -97,6 +135,234 @@
         "100 g eggs",
         "100 g bell_pepper",
         "45 g whole_wheat_bread"
+      ],
+      "prep_minutes": 10,
+      "tags": [
+        "vegetarian",
+        "quick"
+      ]
+    },
+    {
+      "id": "rec-pb-banana-oats",
+      "name": "Peanut Butter & Banana Overnight Oats",
+      "meal_slot": "breakfast",
+      "servings": 1,
+      "prep_minutes": 6,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "quick",
+        "high-fiber"
+      ],
+      "ingredients": [
+        "0.75 cup rolled_oats",
+        "1 cup oat_milk",
+        "100 g banana",
+        "25 g peanut_butter",
+        "15 g pumpkin_seeds"
+      ]
+    },
+    {
+      "id": "rec-cottage-berry-toast",
+      "name": "Cottage Cheese, Strawberry & Walnut Toast",
+      "meal_slot": "breakfast",
+      "servings": 1,
+      "prep_minutes": 7,
+      "tags": [
+        "vegetarian",
+        "quick",
+        "high-protein"
+      ],
+      "ingredients": [
+        "170 g cottage_cheese",
+        "90 g whole_wheat_bread",
+        "100 g strawberries",
+        "18 g walnuts"
+      ]
+    },
+    {
+      "id": "rec-avocado-kale-eggs",
+      "name": "Avocado, Kale & Soft-Scrambled Egg Toast",
+      "meal_slot": "breakfast",
+      "servings": 1,
+      "prep_minutes": 12,
+      "tags": [
+        "vegetarian",
+        "quick",
+        "high-protein"
+      ],
+      "ingredients": [
+        "140 g eggs",
+        "70 g kale",
+        "75 g avocado",
+        "80 g tomatoes",
+        "80 g whole_wheat_bread"
+      ]
+    },
+    {
+      "id": "rec-tuna-chickpea-salad",
+      "name": "Tuna, Chickpea & Spinach Power Salad",
+      "meal_slot": "lunch",
+      "servings": 1,
+      "prep_minutes": 10,
+      "tags": [
+        "quick",
+        "high-protein",
+        "high-fiber"
+      ],
+      "ingredients": [
+        "130 g canned_tuna",
+        "140 g chickpeas",
+        "80 g spinach",
+        "100 g tomatoes",
+        "1 tbsp olive_oil"
+      ]
+    },
+    {
+      "id": "rec-turkey-avocado-bowl",
+      "name": "Herb Turkey, Brown Rice & Avocado Bowl",
+      "meal_slot": "lunch",
+      "servings": 2,
+      "prep_minutes": 20,
+      "tags": [
+        "high-protein"
+      ],
+      "ingredients": [
+        "300 g turkey_breast",
+        "150 g brown_rice",
+        "140 g avocado",
+        "140 g carrots",
+        "120 g kale"
+      ]
+    },
+    {
+      "id": "rec-mediterranean-chickpea-quinoa",
+      "name": "Mediterranean Chickpea & Quinoa Salad",
+      "meal_slot": "lunch",
+      "servings": 2,
+      "prep_minutes": 14,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "quick",
+        "high-fiber"
+      ],
+      "ingredients": [
+        "260 g chickpeas",
+        "140 g quinoa",
+        "180 g tomatoes",
+        "100 g spinach",
+        "30 g pumpkin_seeds",
+        "1.5 tbsp olive_oil"
+      ]
+    },
+    {
+      "id": "rec-turkey-pasta-broccoli",
+      "name": "Turkey, Broccoli & Tomato Whole-Wheat Pasta",
+      "meal_slot": "dinner",
+      "servings": 2,
+      "prep_minutes": 22,
+      "tags": [
+        "high-protein",
+        "high-fiber"
+      ],
+      "ingredients": [
+        "280 g turkey_breast",
+        "160 g whole_wheat_pasta",
+        "220 g broccoli",
+        "180 g tomatoes",
+        "1.5 tbsp olive_oil"
+      ]
+    },
+    {
+      "id": "rec-lentil-kale-pasta",
+      "name": "Red Lentil, Kale & Carrot Pasta Ragout",
+      "meal_slot": "dinner",
+      "servings": 2,
+      "prep_minutes": 24,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "high-fiber"
+      ],
+      "ingredients": [
+        "160 g red_lentils",
+        "150 g whole_wheat_pasta",
+        "140 g kale",
+        "140 g carrots",
+        "1.5 tbsp olive_oil"
+      ]
+    },
+    {
+      "id": "rec-tofu-sweet-potato-kale",
+      "name": "Crisp Tofu, Roasted Sweet Potato & Kale Bowl",
+      "meal_slot": "dinner",
+      "servings": 2,
+      "prep_minutes": 26,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "high-fiber"
+      ],
+      "ingredients": [
+        "320 g firm_tofu",
+        "320 g sweet_potato",
+        "140 g kale",
+        "140 g bell_pepper",
+        "1.5 tbsp olive_oil"
+      ]
+    },
+    {
+      "id": "rec-apple-pb-seeds",
+      "name": "Apple Slices, Peanut Butter & Sunflower Crunch",
+      "meal_slot": "snack",
+      "servings": 1,
+      "prep_minutes": 4,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "quick"
+      ],
+      "ingredients": [
+        "160 g apple",
+        "28 g peanut_butter",
+        "18 g sunflower_seeds"
+      ]
+    },
+    {
+      "id": "rec-cottage-strawberry-cup",
+      "name": "Cottage Cheese, Strawberry & Pumpkin Seed Cup",
+      "meal_slot": "snack",
+      "servings": 1,
+      "prep_minutes": 5,
+      "tags": [
+        "vegetarian",
+        "quick",
+        "high-protein"
+      ],
+      "ingredients": [
+        "160 g cottage_cheese",
+        "110 g strawberries",
+        "20 g pumpkin_seeds"
+      ]
+    },
+    {
+      "id": "rec-carrot-chickpea-dip",
+      "name": "Spiced Chickpea Mash with Fresh Carrots & Walnuts",
+      "meal_slot": "snack",
+      "servings": 1,
+      "prep_minutes": 8,
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "quick",
+        "high-fiber"
+      ],
+      "ingredients": [
+        "120 g carrots",
+        "120 g chickpeas",
+        "1 tsp olive_oil",
+        "18 g walnuts"
       ]
     }
   ]

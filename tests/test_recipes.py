@@ -29,7 +29,7 @@ def test_parse_recipe_scales_per_serving():
 def test_fixture_recipes_load_cleanly():
     catalog = FoodCatalog.from_json(FIXTURES / "foods.json")
     recipes = load_recipes(FIXTURES / "recipes.json", catalog)
-    assert len(recipes) == 8
+    assert len(recipes) >= 18
     for rec in recipes:
         assert rec.nutrients_per_serving["kcal"] > 100
         assert rec.nutrients_per_serving["cost_usd"] > 0

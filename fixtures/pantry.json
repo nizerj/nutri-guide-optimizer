@@ -1,14 +1,115 @@
 {
   "reference_date": "2026-12-10",
   "items": [
-    { "food_id": "spinach", "grams": 280, "expires_on": "2026-12-12" },
-    { "food_id": "greek_yogurt", "grams": 450, "expires_on": "2026-12-13" },
-    { "food_id": "bell_pepper", "grams": 320, "expires_on": "2026-12-14" },
-    { "food_id": "chicken_breast", "grams": 500, "expires_on": "2026-12-14" },
-    { "food_id": "broccoli", "grams": 400, "expires_on": "2026-12-15" },
-    { "food_id": "eggs", "grams": 360, "expires_on": "2026-12-19" },
-    { "food_id": "rolled_oats", "grams": 900, "expires_on": "2027-03-01" },
-    { "food_id": "red_lentils", "grams": 700, "expires_on": "2027-06-01" },
-    { "food_id": "olive_oil", "grams": 400, "expires_on": "2027-08-01" }
+    {
+      "food_id": "spinach",
+      "grams": 280,
+      "expires_on": "2026-12-12"
+    },
+    {
+      "food_id": "greek_yogurt",
+      "grams": 450,
+      "expires_on": "2026-12-13"
+    },
+    {
+      "food_id": "bell_pepper",
+      "grams": 320,
+      "expires_on": "2026-12-14"
+    },
+    {
+      "food_id": "chicken_breast",
+      "grams": 500,
+      "expires_on": "2026-12-14"
+    },
+    {
+      "food_id": "broccoli",
+      "grams": 400,
+      "expires_on": "2026-12-15"
+    },
+    {
+      "food_id": "eggs",
+      "grams": 360,
+      "expires_on": "2026-12-19"
+    },
+    {
+      "food_id": "rolled_oats",
+      "grams": 900,
+      "expires_on": "2027-03-01"
+    },
+    {
+      "food_id": "red_lentils",
+      "grams": 700,
+      "expires_on": "2027-06-01"
+    },
+    {
+      "food_id": "olive_oil",
+      "grams": 400,
+      "expires_on": "2027-08-01"
+    },
+    {
+      "food_id": "strawberries",
+      "grams": 250,
+      "expires_on": "2026-12-12"
+    },
+    {
+      "food_id": "kale",
+      "grams": 220,
+      "expires_on": "2026-12-13"
+    },
+    {
+      "food_id": "avocado",
+      "grams": 200,
+      "expires_on": "2026-12-13"
+    },
+    {
+      "food_id": "cottage_cheese",
+      "grams": 300,
+      "expires_on": "2026-12-15"
+    },
+    {
+      "food_id": "tomatoes",
+      "grams": 350,
+      "expires_on": "2026-12-16"
+    },
+    {
+      "food_id": "carrots",
+      "grams": 450,
+      "expires_on": "2026-12-20"
+    },
+    {
+      "food_id": "oat_milk",
+      "grams": 500,
+      "expires_on": "2026-12-22"
+    },
+    {
+      "food_id": "apple",
+      "grams": 400,
+      "expires_on": "2026-12-24"
+    },
+    {
+      "food_id": "chickpeas",
+      "grams": 400,
+      "expires_on": "2027-04-15"
+    },
+    {
+      "food_id": "black_beans",
+      "grams": 380,
+      "expires_on": "2027-05-01"
+    },
+    {
+      "food_id": "brown_rice",
+      "grams": 600,
+      "expires_on": "2027-07-01"
+    },
+    {
+      "food_id": "whole_wheat_pasta",
+      "grams": 500,
+      "expires_on": "2027-08-15"
+    },
+    {
+      "food_id": "peanut_butter",
+      "grams": 280,
+      "expires_on": "2027-09-01"
+    }
   ]
 }

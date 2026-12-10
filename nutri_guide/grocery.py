@@ -35,11 +35,15 @@ CATEGORY_TO_AISLE: dict[str, str] = {
 
 FOOD_AISLE_OVERRIDES: dict[str, str] = {
     "eggs": "Dairy & Eggs",
+    "oat_milk": "Dairy & Eggs",
     "chicken_breast": "Meat & Seafood",
     "salmon_fillet": "Meat & Seafood",
+    "turkey_breast": "Meat & Seafood",
+    "canned_tuna": "Meat & Seafood",
     "firm_tofu": "Plant Proteins & Refrigerated",
     "tofu": "Plant Proteins & Refrigerated",
     "whole_wheat_bread": "Bakery",
+    "peanut_butter": "Oils & Pantry Staples",
 }
 
 FOOD_ALIASES: dict[str, str] = {
@@ -55,15 +59,30 @@ FOOD_ALLERGENS: dict[str, frozenset[str]] = {
     "cottage_cheese": frozenset({"dairy"}),
     "eggs": frozenset({"egg"}),
     "salmon_fillet": frozenset({"fish"}),
+    "canned_tuna": frozenset({"fish"}),
     "firm_tofu": frozenset({"soy"}),
     "almonds": frozenset({"tree_nut"}),
     "walnuts": frozenset({"tree_nut"}),
+    "peanut_butter": frozenset({"peanut"}),
     "whole_wheat_bread": frozenset({"gluten"}),
+    "whole_wheat_pasta": frozenset({"gluten"}),
 }
 
-ANIMAL_MEAT_FOODS: frozenset[str] = frozenset({"chicken_breast", "salmon_fillet"})
+ANIMAL_MEAT_FOODS: frozenset[str] = frozenset(
+    {"chicken_breast", "salmon_fillet", "turkey_breast", "canned_tuna"}
+)
 ANIMAL_PRODUCT_FOODS: frozenset[str] = frozenset(
-    {"chicken_breast", "salmon_fillet", "eggs", "greek_yogurt", "milk", "cottage_cheese", "honey"}
+    {
+        "chicken_breast",
+        "salmon_fillet",
+        "turkey_breast",
+        "canned_tuna",
+        "eggs",
+        "greek_yogurt",
+        "milk",
+        "cottage_cheese",
+        "honey",
+    }
 )
 
 # Synthetic USDA-style reference summaries (per 100 g) for common curated substitutes
