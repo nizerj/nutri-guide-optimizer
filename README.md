@@ -29,14 +29,3 @@ Run the test suite:
 ```bash
 pytest
 ```
-
-## Remaining 8+ Hour Roadmap (Hard Problem / C2)
-
-1. **Dimensional Unit-Conversion Algebra Engine**: Full AST-based unit algebra supporting compound units (`kcal/100g`, `$/kg`, `g/ml`), density-aware ingredient bridging, and dimensional mismatch verification.
-2. **Ingredient-Substitution Graph**: Weighted substitution graph modeling culinary role compatibility, allergen/dietary exclusions, and macro delta compensation.
-3. **From-Scratch MILP Meal-Plan Solver**: Custom revised simplex + branch-and-bound integer/linear solver optimizing nutrition targets, grocery budget, pack-size rounding, and pantry expiry simultaneously.
-
-### Done When
-
-- From-scratch revised simplex + branch-and-bound MILP solver matches `scipy.optimize.milp` objective values within **0.01%** across **500** weekly meal-planning instances in **< 500 ms** total or per-instance benchmark budget.
-- Unit algebra and substitution graph resolve 100% of multi-unit recipe conversions without unguarded implicit density assumptions.
